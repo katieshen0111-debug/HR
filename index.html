@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COCHIEF 全公司 OKR 追蹤系統</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>COCHIEF 全公司 OKR 追蹤系統</h1>
+      <p>支援 2026 年起逐年追蹤（2027、2028、2029、2030...），含年中/年底檢核與留言。</p>
+    </header>
+
+    <main>
+      <section class="card login-card">
+        <h2>主管登入</h2>
+        <div class="grid-2">
+          <label>
+            帳號
+            <input id="username" type="text" placeholder="例如: sales_mgr" />
+          </label>
+          <label>
+            密碼
+            <input id="password" type="password" placeholder="密碼" />
+          </label>
+        </div>
+        <button id="loginBtn">登入</button>
+        <p id="loginHint" class="hint"></p>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <section class="card">
+          <div class="row-between">
+            <div>
+              <h2>組織與資料範圍</h2>
+              <p id="currentManager"></p>
+            </div>
+            <button id="logoutBtn" class="secondary">登出</button>
+          </div>
+          <details>
+            <summary>查看組織架構</summary>
+            <ul id="orgTree"></ul>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>年度 OKR 設定</h2>
+          <div class="grid-3">
+            <label>
+              年度
+              <select id="yearSelect"></select>
+            </label>
+            <label>
+              部門
+              <select id="deptSelect"></select>
+            </label>
+            <label>
+              同仁
+              <select id="employeeSelect"></select>
+            </label>
+          </div>
+
+          <h3>Objectives（O1 ~ O5，可少於 5 項）</h3>
+          <div id="objectiveContainer"></div>
+
+          <button id="saveOkrBtn">儲存本年度 OKR</button>
+          <p id="saveHint" class="hint"></p>
+        </section>
+
+        <section class="card">
+          <h2>檢核點（年中/年底）與達標率</h2>
+          <div class="grid-2">
+            <label>
+              檢核點
+              <select id="checkpointSelect">
+                <option value="mid">年中</option>
+                <option value="end">年底</option>
+              </select>
+            </label>
+            <label>
+              達標率（0~100）
+              <input id="achievementInput" type="number" min="0" max="100" />
+            </label>
+          </div>
+
+          <label>
+            同仁評論（Comments）
+            <textarea id="commentInput" rows="3" placeholder="輸入同仁在本檢核點的自評與說明..."></textarea>
+          </label>
+
+          <button id="saveCheckpointBtn">儲存檢核資料</button>
+
+          <table>
+            <thead>
+              <tr>
+                <th>年度</th>
+                <th>同仁</th>
+                <th>檢核點</th>
+                <th>達標率</th>
+                <th>Comments</th>
+              </tr>
+            </thead>
+            <tbody id="checkpointTableBody"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
